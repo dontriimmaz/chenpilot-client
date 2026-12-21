@@ -124,6 +124,15 @@ export const SendPaymentForm: React.FC<SendPaymentFormProps> = ({
   const watchedAmount = watch('amount');
   const hasPaymentDraft = Boolean(watchedRecipient?.trim() || watchedAmount);
 
+  const memoTypeRegistration = register('memoType');
+  const handleMemoTypeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    memoTypeRegistration.onChange(e);
+    const val = e.target.value;
+    if (val === 'none') {
+      setValue('memo', '');
+    }
+  };
+
   // Preselect contact when initialContactId is provided and contacts are loaded
   useEffect(() => {
     if (!initialContactId || contacts.length === 0 || selectedContact) return;
